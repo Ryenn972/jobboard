@@ -71,16 +71,3 @@ Les couleurs du site sont les variables CSS en haut de `css/style.css`.
 L'export utilise [ExcelJS](https://github.com/exceljs/exceljs), chargé depuis un CDN : une connexion Internet est requise
 pour ce bouton (le CSV fonctionne hors ligne). Le classeur contient un tableau filtrable, des dates au format
 jj/mm/aaaa, un lien cliquable vers l'offre, la colonne Statut colorée (jaune, vert, rouge) et une feuille « Résumé ».
-
-## Publier sur GitHub
-
-```bash
-git init
-git add .
-git commit -m "Première version"
-git branch -M main
-git remote add origin https://github.com/Ryenn972/jobboard.git
-git push -u origin main
-```
-
-Crée le dépôt en **privé** sur GitHub avant le `push`.
