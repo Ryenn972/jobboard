@@ -1,0 +1,9 @@
+# Données personnelles : ne jamais les versionner
+candidatures*.json
+data/
+
+# Divers
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/

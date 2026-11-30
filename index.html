@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes candidatures</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/x-icon" href="img/job-promotion.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Mes candidatures</h1>
+  <div class="actions">
+    <button id="fileBtn" class="ghost" title="Enregistrer automatiquement dans un fichier JSON sur ton PC">Lier un fichier</button>
+    <span id="fileState" class="muted"></span>
+    <button id="themeBtn" class="ghost" aria-label="Changer de thème">Thème</button>
+    <button id="addBtn" class="primary">Nouvelle candidature</button>
+  </div>
+</header>
+
+<main>
+  <section id="stats" class="stats"></section>
+  <section id="relances" class="relances" hidden></section>
+
+  <section class="toolbar">
+    <input id="q" type="search" placeholder="Rechercher (nom, entreprise, notes, tags…)">
+    <select id="fStatut"></select>
+    <select id="fType"></select>
+    <select id="fSource"></select>
+    <select id="sortBy">
+      <option value="dateCandid">Date de candidature</option>
+      <option value="datePost">Date de l'annonce</option>
+      <option value="nom">Nom</option>
+      <option value="entreprise">Entreprise</option>
+      <option value="interet">Intérêt</option>
+      <option value="statut">Statut</option>
+    </select>
+    <button id="sortDir" class="ghost" title="Inverser l'ordre">Décroissant</button>
+  </section>
+
+  <section id="list" class="list"></section>
+
+  <footer class="exports">
+    <span class="muted">Exporter :</span>
+    <button class="ghost" id="xXlsx">Excel (.xlsx)</button>
+    <button class="ghost" id="xCsv">CSV</button>
+    <button class="ghost" id="xJson">Sauvegarde JSON</button>
+    <button class="ghost" id="xIcs">Relances (.ics)</button>
+    <label class="ghost btn">Importer JSON<input id="imp" type="file" accept=".json" hidden></label>
+  </footer>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgTitle">Nouvelle candidature</h2>
+    <div class="grid">
+      <label class="full">Intitulé de l'offre *<input name="nom" required></label>
+      <label>Type de contrat *<select name="type" required></select></label>
+      <label>Source *<select name="source" required></select></label>
+      <label>Date de candidature *<input type="date" name="dateCandid" required></label>
+      <label>Date de l'annonce<input type="date" name="datePost"></label>
+      <label>Niveau d'intérêt *<select name="interet" required>
+        <option value="1">1 – faible</option><option value="2">2</option><option value="3" selected>3 – moyen</option><option value="4">4</option><option value="5">5 – top</option></select></label>
+      <label>Statut *<select name="statut" required></select></label>
+      <label>Précision<select name="motif"></select></label>
+      <label>Date de relance prévue<input type="date" name="dateRelance"></label>
+      <fieldset class="full">
+        <legend>Documents envoyés *</legend>
+        <div id="docs" class="checks"></div>
+        <label class="check"><input type="checkbox" id="noDoc"> Aucun document</label>
+      </fieldset>
+      <label>Entreprise<input name="entreprise"></label>
+      <label>Adresse<input name="adresse"></label>
+      <label class="full">Lien vers l'offre<input type="url" name="lien" placeholder="https://"></label>
+      <label>Nom du contact<input name="contactNom"></label>
+      <label>Mail / téléphone<input name="contact"></label>
+      <label>Rémunération<input name="remuneration"></label>
+      <label>Télétravail<select name="teletravail"><option value="">—</option><option>Non</option><option>Partiel</option><option>Oui</option></select></label>
+      <label>Date de réponse<input type="date" name="dateReponse"></label>
+      <label>Tags (séparés par des virgules)<input name="tags"></label>
+      <label class="full">Notes personnelles<textarea name="notes" rows="3"></textarea></label>
+    </div>
+    <div id="hist" class="muted"></div>
+    <p id="err" class="err" hidden></p>
+    <div class="actions end">
+      <button type="button" class="ghost" id="cancel">Annuler</button>
+      <button type="submit" class="primary">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
