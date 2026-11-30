@@ -1,10 +1,10 @@
 // Tout ce qui se personnalise est ici.
 export const TYPES = ['Alternance', 'Stage', 'CDI', 'CDD', 'Autre'];
-export const SOURCES = ['LinkedIn', 'Indeed', 'Welcome to the Jungle', "Site de l'entreprise", 'Candidature spontanée', 'Réseau', 'Autre'];
-export const DOCS = ['CV', 'Lettre de motivation', 'Portfolio', 'Relevé de notes', 'Autre'];
+export const SOURCES = ['LinkedIn', 'Indeed', 'Welcome to the Jungle', 'Hellowork', "Site de l'entreprise", 'Candidature spontanée', 'Réseau', 'Autre'];
+export const DOCS = ['CV', 'Lettre de motivation', 'Portfolio', 'GitHub', 'Relevé de notes', 'Autre'];
 export const STATUTS = { attente: 'En attente', accepte: 'Accepté', refuse: 'Refusé' };
 export const MOTIFS = {
-  attente: ['', 'Documents manquants', 'Relance à faire', 'Entretien prévu', 'Test ou exercice à rendre'],
+  attente: ['', 'Documents manquants', 'Relance à faire', 'Entretien prévu', 'Contacter sur LinkedIn', 'Test ou exercice à rendre'],
   accepte: ['', 'Contrat à signer', 'Signé'],
   refuse: ['', 'Sans réponse', 'Profil non retenu', 'Poste pourvu', 'Mauvaise annonce (ex. école qui recrute)', 'Autre'],
 };
