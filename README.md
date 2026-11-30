@@ -79,7 +79,7 @@ git init
 git add .
 git commit -m "Première version"
 git branch -M main
-git remote add origin https://github.com/<ton-compte>/<ton-repo>.git
+git remote add origin https://github.com/Ryenn972/jobboard.git
 git push -u origin main
 ```
 
